@@ -35,12 +35,12 @@
 | 交付 | 路径 | 状态 |
 |---|---|---|
 | 中文 LaTeX 主文件 | `report/main.tex` | 已完成，XeLaTeX 编译无报错 |
-| 参考文献 | `report/references.bib` | 22 条，均经 arXiv API 或正式出版记录核对 |
+| 参考文献 | `report/references.bib` | 24 条，均经 arXiv API 或正式出版记录核对 |
 | 编译脚本 | `report/Makefile`、`report/build.bat` | 已完成 |
 | 引言 | `report/sections/01_intro.tex` | 初稿完成，待人工审阅 |
-| 相关工作与对比表 | `report/sections/02_related.tex` | 初稿完成 |
-| 方法章与主流程图 | `report/sections/03_method.tex`、`report/figures/flow_main.tex` | 初稿完成，图待人工在 PPT 中调整 |
-| 误差分析 4 例 | `report/sections/04_experiments.tex` 第 4.4 节 | 已完成，数字逐条核对 |
+| 相关工作 | `report/sections/02_related.tex` | 初稿完成，两大类叙述 |
+| 方法章与主流程图 | `report/sections/03_method.tex`、`report/figures/flow_main.tex`、`report/figures/related_flow.tex` | 初稿完成，图待人工在 PPT 中调整 |
+| 案例分析 | `report/sections/04_experiments.tex` 第 4.5 节 + 附录 C | 彩色总表 + 三段分析，细节在附录，数字逐条核对 |
 | 结论 | `report/sections/05_conclusion.tex` | 初稿完成 |
 | 附录 | `report/sections/06_appendix.tex` | AI 使用、分工、补充结果、运行命令、数据许可 |
 | 复现审计 | `scripts/audit_course_study.py` + `tests/test_audit_course_study.py` | 5 项 pytest 通过 |
@@ -50,5 +50,5 @@
 ## 4. 声明
 
 - 本分支中的论文文字与图由 AI 生成初版，队员需逐段审阅、修改并确认后才算完成课程要求。
-- 第 4.4 节只使用仓库中已保存的真实实验证据；未执行的实验以【待补】标注，没有用计划数字替代。
+- 第 4.5 节与附录 C 只使用仓库中已保存的真实实验证据；未执行的实验以【待补】标注，没有用计划数字替代。
 - 成员姓名、实际 Git 提交与最终 PDF 预览需在提交后补齐；未补齐前，本文档只是工作记录，不是最终分工证明。

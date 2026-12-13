@@ -7,6 +7,7 @@
 \usepackage{amsmath,amssymb,bm}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{colortbl}
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{tabularx}
@@ -46,32 +47,19 @@
   belowskip=6pt
 }
 
-\title{\bfseries 面向可验证 RSI 的风险敏感不确定性聚合\\与离线反事实重放}
+\title{\bfseries VeriRSI：面向可验证递归自改进的\\风险敏感聚合与离线反事实重放}
 \author{成员 A\quad 成员 B\quad 成员 C\\[2pt]
-\small（姓名与分工以 \texttt{TEAM\_CONTRIBUTIONS.md} 及 Git 提交记录为准）}
+\small 姓名与分工以 \texttt{TEAM\_CONTRIBUTIONS.md} 及 Git 提交记录为准}
 \date{2026 年 12 月}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-递归自改进（Recursive Self-Improvement, RSI）让智能体在部署前反复修改自身的提示、控制流与可执行代码。
-现有流程通常用有限开发题上的平均分选择候选，但平均分会掩盖少数题或单个领域的严重退步；
-用平均熵替代平均分又会奖励“极低熵但答错”的自信捷径。
-本文把 RSI 的采纳问题改写为\emph{采纳前验证}问题：对每个候选修改，用任务智能体末层 logits 的 token 熵构造逐题配对的不确定性变化 $\Delta H$，
-以尾部风险聚合（Top-$k$ CVaR$(\Delta H)$、最差域、$\mathrm{Mean}+\lambda\,\mathrm{Std}$）替代平均分与平均熵；
-用无标签双信号门控（低父熵任务上的相对熵暴涨、低熵答案变脸）在固定预算下筛出高风险切片；
-再在冻结的历史草稿上做规则级离线反事实重放，只有当关闭某条规则能恢复正确答案时，才把退步归因到该规则，
-并以“逐题零退步”作为采纳门槛。
-我们在真实 FlashRSI 上游修改、固定/自改 Meta 对照和 12 个受控机制单元上复核了该流程。
-在 30 题烟雾日志的零 API 重放中（$k=6$），双信号门控的退步召回率为 1.00/0.83/1.00，随机抽查为 0.19/0.20/0.21；
-在真实上游案例中，关闭 \code{first\_name} 规则使 EM 由 0 恢复到 1；
-但受控修复在换用新问法后 6/6 失效，说明“能定位”不等于“理解了语义”。
-本文的结论是：RSI 的采纳决策必须区分“平均变好”与“没有改坏”，并把不确定性信号与可执行的反事实证据结合，
-而不是让任何单一分数或单一熵值代替验证。
+智能体在递归自改进中反复改写自身的提示、控制流与可执行代码，但现有流程只用开发集平均分决定是否采用候选修改，少数题或单个领域的严重退步会被平均收益掩盖。我们提出 VeriRSI，一套面向可验证自改进的采纳前验证方法。VeriRSI 先把候选修改前后的逐题答案与末层熵配对，用尾部风险聚合代替平均分与平均熵，再用无标签双信号门控筛出高风险题目，最后在冻结草稿上逐条关闭候选规则做反事实重放，只有关掉某条规则能恢复正确答案时才阻断采用。在真实上游修改中，关闭单条规则把目标题 EM 从 0 恢复到 1。在 30 题烟雾日志上，双信号门控把同一预算下的退步召回率从随机抽查的 0.19 提升到 1.00。在 12 个受控单元上，修复在换用新问法后 6/6 失效，说明定位一条规则与理解它的语义仍是两件事。代码与复现材料见 \url{https://github.com/lsy999999999/deeplearning_hm}。
 \end{abstract}
 
-\noindent\textbf{关键词：}递归自改进；智能体自修改；不确定性估计；尾部风险；反事实重放；可复现性
+\noindent\textbf{关键词：}递归自改进、智能体自修改、不确定性估计、尾部风险、反事实重放、可复现性
 
 \input{sections/01_intro}
 \input{sections/02_related}
